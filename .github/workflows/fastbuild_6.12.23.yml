@@ -392,6 +392,7 @@ jobs:
           if [[ "${{ github.event.inputs.md_raid_enable }}" == "true" ]]; then
             # 启用软件 RAID（MD）支持
             echo "CONFIG_MD=y" >> ./common/arch/arm64/configs/gki_defconfig
+            echo "# CONFIG_MD_AUTODETECT is not set" >> ./common/arch/arm64/configs/gki_defconfig
             echo "CONFIG_BLK_DEV_MD=y" >> ./common/arch/arm64/configs/gki_defconfig
             echo "CONFIG_MD_LINEAR=y" >> ./common/arch/arm64/configs/gki_defconfig
             echo "CONFIG_MD_RAID0=y" >> ./common/arch/arm64/configs/gki_defconfig
