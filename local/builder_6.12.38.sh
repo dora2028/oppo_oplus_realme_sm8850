@@ -242,6 +242,15 @@ echo "CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y" >> "$DEFCONFIG_FILE"
 #跳过将uapi标准头安装到 usr/include 目录的不必要操作，节省编译时间
 echo "CONFIG_HEADERS_INSTALL=n" >> "$DEFCONFIG_FILE"
 
+# 启用软件 RAID（MD）支持
+echo "CONFIG_MD=y" >> "$DEFCONFIG_FILE"
+echo "CONFIG_BLK_DEV_MD=y" >> "$DEFCONFIG_FILE"
+echo "CONFIG_MD_LINEAR=y" >> "$DEFCONFIG_FILE"
+echo "CONFIG_MD_RAID0=y" >> "$DEFCONFIG_FILE"
+echo "CONFIG_MD_RAID1=y" >> "$DEFCONFIG_FILE"
+echo "CONFIG_MD_RAID10=y" >> "$DEFCONFIG_FILE"
+echo "CONFIG_MD_RAID456=y" >> "$DEFCONFIG_FILE"
+
 # 应用 CVE_2026_43499 修复补丁
 cd common
 wget https://github.com/cctv18/oppo_oplus_realme_sm8850/raw/refs/heads/main/other_patch/cve-2026-43499-rtmutex-6.12.patch

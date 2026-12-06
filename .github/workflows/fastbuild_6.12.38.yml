@@ -383,6 +383,15 @@ jobs:
           sed -i 's/check_defconfig//' ./common/build.config.gki
           #跳过将uapi标准头安装到 usr/include 目录的不必要操作，节省编译时间
           echo "CONFIG_HEADERS_INSTALL=n" >> ./common/arch/arm64/configs/gki_defconfig
+
+          # 启用软件 RAID（MD）支持
+          echo "CONFIG_MD=y" >> ./common/arch/arm64/configs/gki_defconfig
+          echo "CONFIG_BLK_DEV_MD=y" >> ./common/arch/arm64/configs/gki_defconfig
+          echo "CONFIG_MD_LINEAR=y" >> ./common/arch/arm64/configs/gki_defconfig
+          echo "CONFIG_MD_RAID0=y" >> ./common/arch/arm64/configs/gki_defconfig
+          echo "CONFIG_MD_RAID1=y" >> ./common/arch/arm64/configs/gki_defconfig
+          echo "CONFIG_MD_RAID10=y" >> ./common/arch/arm64/configs/gki_defconfig
+          echo "CONFIG_MD_RAID456=y" >> ./common/arch/arm64/configs/gki_defconfig
           # 6.12内核Rust配置
           echo "CONFIG_RUST=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_ANDROID_BINDER_IPC_RUST=m" >> ./common/arch/arm64/configs/gki_defconfig
