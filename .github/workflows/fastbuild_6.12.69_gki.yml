@@ -5,7 +5,7 @@ env:
   ANDROID_VERSION: 'android16'
   KERNEL_VERSION: '6.12'
   SUB_VERSION: '69_gki'
-  KERNEL_NAME: 'android16-6-g5fd39602326e-ab16372235-4k'
+  KERNEL_NAME: 'android16-6-gb1d12d482d76-ab16966461-4k'
   CCACHE_KEY: ccache-ecsv4-gki-6.12.69
 
 on:
